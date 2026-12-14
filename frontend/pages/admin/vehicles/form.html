@@ -1,0 +1,73 @@
+<!-- Form thêm/sửa phương tiện. Các trường nhập nằm ngay bên dưới. -->
+<div class="page-heading">
+    <div>
+        <button type="button" id="back-to-list" class="nav-button back-link" data-link="back"
+            >← Danh sách <span data-text="listTitle"></span
+        ></button>
+        <h1 data-text="title"></h1>
+        <p>Thông tin có dấu <span class="text-danger">*</span> là bắt buộc.</p>
+    </div>
+    <button type="button" class="nav-button btn btn-light border d-none" id="view-detail" data-link="detail"
+        ><span data-icon="eye" data-size="18"></span> Xem chi tiết</button>
+</div>
+<form method="post" action="api/save" enctype="multipart/form-data" class="resource-form" id="resourceForm">
+    <input type="hidden" name="resource" /><input type="hidden" name="id" />
+    <div class="alert alert-danger d-none" id="formError" role="alert"></div>
+    <div class="row g-4">
+        <div class="col-xl-8">
+            <div class="panel p-4">
+                <div class="form-section-title">
+                    <span data-icon="car" data-size="22"></span>
+                    <h3>Thông tin phương tiện</h3>
+                </div>
+                <div class="row g-4" id="resourceFields">
+<div class="col-md-6">
+    <label class="form-label" for="license_plate">Biển số xe <span class="text-danger">*</span></label>
+    <input
+        id="license_plate"
+        name="license_plate"
+        type="text"
+        class="form-control"
+        required
+        maxlength="20"
+        placeholder="Ví dụ: 30A-123.45"
+    />
+    <small class="form-text">Tự chuẩn hóa chữ hoa và bỏ dấu phân cách khi lưu.</small>
+</div>
+<div class="col-md-6">
+    <label for="vehicle_type" class="form-label">Loại phương tiện <span class="text-danger">*</span> </label>
+    <select id="vehicle_type" name="vehicle_type" class="form-select" required>
+        <option value="">Chọn loại xe</option>
+        <option value="car">Ô tô</option>
+        <option value="motorcycle">Xe máy</option>
+        <option value="other">Khác</option>
+    </select>
+</div>
+<div class="col-md-6">
+    <label class="form-label" for="brand">Hãng xe</label>
+    <input id="brand" name="brand" type="text" class="form-control" maxlength="100" />
+</div>
+<div class="col-md-6">
+    <label class="form-label" for="color">Màu sắc</label>
+    <input id="color" name="color" type="text" class="form-control" maxlength="50" />
+</div>
+
+</div>
+            </div>
+        </div>
+        <div class="col-xl-4">
+            <aside class="panel form-aside">
+                <span class="section-icon"><span data-icon="info" data-size="22"></span></span>
+                <h3>Lưu ý khi nhập liệu</h3>
+                <p>Kiểm tra thông tin trước khi lưu. Dữ liệu hợp lệ sẽ được cập nhật ngay vào hệ thống.</p>
+                <p>Bản ghi đang được hồ sơ vi phạm sử dụng sẽ được bảo vệ khỏi thao tác xóa.</p>
+            </aside>
+        </div>
+    </div>
+    <div class="form-actions">
+        <button type="button" id="cancel-save" class="nav-button btn btn-light border" data-link="back">Hủy thay đổi</button>
+        <button id="save-record" type="submit" class="btn btn-brand">
+            <span data-icon="check" data-size="18"></span> <span data-text="saveLabel"></span>
+        </button>
+    </div>
+</form>

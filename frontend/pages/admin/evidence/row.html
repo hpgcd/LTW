@@ -1,0 +1,18 @@
+<template id="rowEvidence">
+    <tr>
+        <td><span class="record-id" data-text="recordNumber"></span></td>
+        <td>
+            <button id="preview-image" class="evidence-thumb" type="button" data-image>
+                <img alt="Ảnh bằng chứng" loading="lazy" />
+            </button>
+        </td>
+        <td>
+            <button type="button" id="image-record" class="nav-button text-link" data-link="detail"
+                ><span data-text="plate"></span> · #<span data-text="violation_id"></span
+            ></button>
+            <small class="cell-sub" data-text="type_name"></small>
+        </td>
+        <td data-text="uploaded_at"></td>
+        <td data-row-actions></td>
+    </tr>
+</template>

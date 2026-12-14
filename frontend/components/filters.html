@@ -1,0 +1,48 @@
+<div class="filter-grid">
+    <div>
+        <label class="form-label small" for="filterQ">Biển số hoặc từ khóa</label>
+        <div class="search-field">
+            <span data-icon="search" data-size="17"></span>
+            <input
+                id="filterQ"
+                type="search"
+                name="q"
+                class="form-control"
+                placeholder="Tìm biển số, lỗi, địa điểm…"
+            />
+        </div>
+    </div>
+    <div>
+        <label class="form-label small" for="filterType">Loại vi phạm</label>
+        <select id="filterType" name="type_id" class="form-select">
+            <option value="">Tất cả loại lỗi</option>
+        </select>
+    </div>
+    <div>
+        <label class="form-label small" for="filterStatus">Trạng thái</label>
+        <select id="filterStatus" name="status" class="form-select">
+            <option value="">Tất cả trạng thái</option>
+            <option value="pending">Chưa xử lý</option>
+            <option value="processed">Đã xử lý</option>
+        </select>
+    </div>
+    <div>
+        <label class="form-label small" for="filterFrom">Từ ngày</label>
+        <input id="filterFrom" type="date" name="from" class="form-control" />
+    </div>
+    <div>
+        <label class="form-label small" for="filterTo">Đến ngày</label>
+        <input id="filterTo" type="date" name="to" class="form-control" />
+    </div>
+    <div>
+        <button
+            id="apply-filters"
+            class="btn btn-brand w-100"
+            type="submit"
+            title="Áp dụng bộ lọc"
+            aria-label="Áp dụng bộ lọc"
+        >
+            <span data-icon="filter" data-size="18"></span> Áp dụng
+        </button>
+    </div>
+</div>

@@ -1,0 +1,89 @@
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">THỐNG KÊ & BÁO CÁO</span>
+        <h1>Báo cáo vi phạm</h1>
+        <p>Tổng hợp dữ liệu theo điều kiện lọc và xuất báo cáo.</p>
+    </div>
+    <div class="d-flex gap-2 no-print">
+        <button type="button" id="export-csv" class="nav-button btn btn-brand" data-link="csv"
+            ><span data-icon="download" data-size="18"></span> Xuất CSV</button>
+    </div>
+</div>
+<div class="panel filter-panel no-print">
+    <form id="reportFilters" method="get" action="admin/bao-cao">
+        <div data-partial="filters"></div>
+        <div class="filter-secondary">
+            <label for="reportSort">Sắp xếp:</label>
+            <select id="reportSort" name="sort" class="minimal-select">
+                <option value="newest">Mới nhất trước</option>
+                <option value="oldest">Cũ nhất trước</option>
+                <option value="fine_desc">Tiền phạt giảm dần</option>
+                <option value="fine_asc">Tiền phạt tăng dần</option>
+            </select>
+            <button type="button" id="reset-report" data-href="admin/bao-cao" class="nav-button text-link ms-auto">Đặt lại</button>
+        </div>
+    </form>
+</div>
+<div class="report-summary">
+    <div>
+        <span>Tổng hồ sơ</span>
+        <strong data-summary="total"></strong>
+    </div>
+    <div>
+        <span>Chưa xử lý</span>
+        <strong class="text-warning-emphasis" data-summary="pending"></strong>
+    </div>
+    <div>
+        <span>Đã xử lý</span>
+        <strong class="text-success" data-summary="processed"></strong>
+    </div>
+    <div>
+        <span>Tổng tiền phạt ghi nhận</span>
+        <strong data-summary="fine"></strong>
+    </div>
+</div>
+<div class="panel">
+    <div class="panel-heading">
+        <h3>Chi tiết báo cáo</h3>
+        <span class="small text-secondary">Lập lúc <span data-text="generated_at"></span></span>
+    </div>
+    <div id="reportEmpty" class="d-none">
+        <div class="empty-state">
+            <div class="empty-icon"><span data-icon="chart" data-size="32"></span></div>
+            <h3>Không có hồ sơ phù hợp</h3>
+            <p>Thay đổi điều kiện để lập báo cáo khác.</p>
+        </div>
+    </div>
+    <div id="reportTable">
+        <div class="table-responsive">
+            <table class="table app-table report-table">
+                <thead>
+                    <tr>
+                        <th>Mã</th>
+                        <th>Biển số</th>
+                        <th>Vi phạm</th>
+                        <th>Thời gian</th>
+                        <th>Địa điểm</th>
+                        <th>Tiền phạt</th>
+                        <th>Trạng thái</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+                <tfoot>
+                    <tr>
+                        <th colspan="5">Tổng cộng <span data-summary="total"></span> hồ sơ</th>
+                        <th class="nowrap"><span data-summary="fine"></span></th>
+                        <th></th>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+<div class="report-disclaimer">
+    <div id="printReportAction" class="d-none">
+        <button id="print-report" type="button" class="btn btn-brand no-print" data-print>
+            <span data-icon="print" data-size="18"></span> In báo cáo
+        </button>
+    </div>
+</div>

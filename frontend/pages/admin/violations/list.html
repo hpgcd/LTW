@@ -1,0 +1,34 @@
+<!-- Danh sách hồ sơ vi phạm. -->
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">QUẢN LÝ DỮ LIỆU</span>
+        <h1>Hồ sơ vi phạm</h1>
+        <p>Theo dõi, cập nhật và xử lý hồ sơ vi phạm giao thông.</p>
+    </div>
+    <button type="button" id="add-violation" class="nav-button btn btn-brand" data-link="create">
+        <span data-icon="plus" data-size="18"></span> Thêm hồ sơ vi phạm
+    </button>
+</div>
+<div class="panel filter-panel">
+    <form id="listFilters" action="api/list" method="get">
+        <input type="hidden" name="resource" />
+        <div id="violationFilters">
+            <div data-partial="filters"></div>
+            <div class="filter-secondary">
+                <label for="sort">Sắp xếp:</label>
+                <select name="sort" id="sort" class="minimal-select">
+                    <option value="newest">Mới nhất</option>
+                    <option value="oldest">Cũ nhất</option>
+                    <option value="fine_desc">Tiền phạt giảm dần</option>
+                    <option value="fine_asc">Tiền phạt tăng dần</option>
+                </select>
+                <button id="reset-violation-filters" type="button" class="reset-filters">
+                    Đặt lại bộ lọc
+                </button>
+            </div>
+        </div>
+
+    </form>
+</div>
+<div id="listError" class="alert alert-danger d-none" role="alert"></div>
+<div id="listResults" aria-live="polite"></div>

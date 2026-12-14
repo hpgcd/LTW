@@ -1,0 +1,60 @@
+<section class="login-section">
+    <div class="login-context">
+        <span class="eyebrow">KHÔNG GIAN QUẢN TRỊ</span>
+        <h1>Mọi hồ sơ. <br />Một nơi quản lý.</h1>
+        <p>Quản lý thông tin phương tiện, hồ sơ vi phạm <br />và báo cáo trên một hệ thống thống nhất.</p>
+        <div class="login-benefit">
+            <span data-icon="check" data-size="18"></span> Quản lý tập trung 5 nhóm dữ liệu
+        </div>
+        <div class="login-benefit">
+            <span data-icon="check" data-size="18"></span> Thống kê và báo cáo trực quan
+        </div>
+        <div class="login-benefit">
+            <span data-icon="check" data-size="18"></span> Tra cứu, cập nhật thuận tiện
+        </div>
+    </div>
+    <div class="login-card">
+        <span class="section-icon"><span data-icon="lock" data-size="25"></span></span>
+        <h2>Đăng nhập admin</h2>
+        <p>Sử dụng tài khoản quản trị để tiếp tục.</p>
+        <div id="loginError" class="alert alert-danger d-none" role="alert"></div>
+        <form id="loginForm" method="post" action="api/login">
+            <div class="mb-3">
+                <label for="username" class="form-label">Tên đăng nhập</label>
+                <input
+                    id="username"
+                    name="username"
+                    class="form-control form-control-lg"
+                    required
+                    autocomplete="username"
+                    autofocus
+                />
+            </div>
+            <div class="mb-4">
+                <label for="password" class="form-label">Mật khẩu</label>
+                <div class="password-wrap">
+                    <input
+                        id="password"
+                        name="password"
+                        type="password"
+                        class="form-control form-control-lg"
+                        required
+                        autocomplete="current-password"
+                    />
+                    <button
+                        id="toggle-password"
+                        type="button"
+                        class="password-toggle icon-btn"
+                        aria-label="Hiện mật khẩu"
+                    >
+                        <span data-icon="eye" data-size="20"></span>
+                    </button>
+                </div>
+            </div>
+            <button id="login" type="submit" class="btn btn-brand btn-lg w-100">
+                Đăng nhập <span data-icon="arrow" data-size="18"></span>
+            </button>
+        </form>
+        <button type="button" id="back-to-lookup" data-href="./" class="nav-button back-lookup">Quay lại trang tra cứu</button>
+    </div>
+</section>

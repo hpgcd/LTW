@@ -1,0 +1,145 @@
+<!-- Form thêm/sửa hồ sơ vi phạm. Các trường nhập nằm ngay bên dưới. -->
+<div class="page-heading">
+    <div>
+        <button type="button" id="back-to-list" class="nav-button back-link" data-link="back"
+            >← Danh sách <span data-text="listTitle"></span
+        ></button>
+        <h1 data-text="title"></h1>
+        <p>Thông tin có dấu <span class="text-danger">*</span> là bắt buộc.</p>
+    </div>
+    <button type="button" class="nav-button btn btn-light border d-none" id="view-detail" data-link="detail"
+        ><span data-icon="eye" data-size="18"></span> Xem chi tiết</button>
+</div>
+<form method="post" action="api/save" enctype="multipart/form-data" class="resource-form" id="resourceForm">
+    <input type="hidden" name="resource" /><input type="hidden" name="id" />
+    <div class="alert alert-danger d-none" id="formError" role="alert"></div>
+    <div class="row g-4">
+        <div class="col-xl-8">
+            <div class="panel p-4">
+                <div class="form-section-title">
+                    <span data-icon="file" data-size="22"></span>
+                    <h3>Thông tin hồ sơ vi phạm</h3>
+                </div>
+                <div class="row g-4" id="resourceFields">
+<div class="col-md-6">
+    <label for="vehicle_id" class="form-label">Phương tiện <span class="text-danger">*</span> </label>
+    <select name="vehicle_id" id="vehicle_id" class="form-select" required>
+        <option value="">Chọn biển số xe</option></select
+    ><button type="button" id="add-vehicle" class="nav-button small text-link d-inline-block mt-2" data-href="admin/vehicles/create"
+        >+ Thêm phương tiện</button>
+</div>
+<div class="col-md-6">
+    <label for="violation_type_id" class="form-label">Loại vi phạm <span class="text-danger">*</span> </label>
+    <select name="violation_type_id" id="violation_type_id" class="form-select" data-fine-select required>
+        <option value="">Chọn loại vi phạm</option>
+    </select>
+</div>
+<div class="col-md-6">
+    <label class="form-label" for="occurred_at">Thời điểm xảy ra <span class="text-danger">*</span></label>
+    <input id="occurred_at" name="occurred_at" type="datetime-local" class="form-control" required />
+</div>
+<div class="col-md-6">
+    <label class="form-label" for="status">Trạng thái <span class="text-danger">*</span> </label>
+    <select class="form-select" id="status" name="status">
+        <option value="pending">Chưa xử lý</option>
+        <option value="processed">Đã xử lý</option>
+    </select>
+</div>
+<div class="col-12">
+    <label class="form-label" for="location">Địa điểm <span class="text-danger">*</span></label>
+    <input
+        id="location"
+        name="location"
+        type="text"
+        class="form-control"
+        required
+        maxlength="255"
+        placeholder="Tên đường, giao lộ, khu vực…"
+    />
+</div>
+<div class="col-md-6">
+    <label class="form-label" for="fine_amount"
+        >Tiền phạt ghi nhận (đ) <span class="text-danger">*</span></label
+    >
+    <input
+        id="fine_amount"
+        name="fine_amount"
+        type="number"
+        class="form-control"
+        required
+        min="0"
+        max="999999999999"
+        step="1"
+    />
+    <small class="form-text" id="fineHint"
+        >Chọn loại lỗi để điền mức tham khảo; có thể chỉnh trước khi lưu.</small
+    >
+</div>
+<div class="col-md-3">
+    <label class="form-label" for="latitude">Vĩ độ</label>
+    <input
+        id="latitude"
+        name="latitude"
+        type="number"
+        class="form-control"
+        step="0.0000001"
+        min="-90"
+        max="90"
+    />
+</div>
+<div class="col-md-3">
+    <label class="form-label" for="longitude">Kinh độ</label>
+    <input
+        id="longitude"
+        name="longitude"
+        type="number"
+        class="form-control"
+        step="0.0000001"
+        min="-180"
+        max="180"
+    />
+</div>
+<div class="col-12">
+    <label for="images" class="form-label">Ảnh bằng chứng bổ sung</label>
+    <div class="upload-box">
+        <span data-icon="image" data-size="30"></span>
+        <div>
+            <strong>Chọn ảnh từ máy tính</strong>
+            <small>JPG, PNG, WebP · tối đa 5 MB mỗi ảnh</small>
+        </div>
+        <input
+            type="file"
+            id="images"
+            name="images[]"
+            accept="image/jpeg,image/png,image/webp"
+            multiple
+            data-preview="uploadPreview"
+        />
+    </div>
+    <div class="upload-preview" id="uploadPreview"></div>
+</div>
+
+</div>
+            </div>
+        </div>
+        <div class="col-xl-4">
+            <aside class="panel form-aside">
+                <span class="section-icon"><span data-icon="info" data-size="22"></span></span>
+                <h3>Lưu ý khi nhập liệu</h3>
+                <p>Kiểm tra thông tin trước khi lưu. Dữ liệu hợp lệ sẽ được cập nhật ngay vào hệ thống.</p>
+                <ul>
+        <li>Một hồ sơ ghi nhận một loại lỗi của một phương tiện.</li>
+        <li>Người tạo được lấy từ tài khoản đang đăng nhập.</li>
+        <li>Tiền phạt trong hồ sơ được lưu độc lập với mức tham khảo.</li>
+        <li>Tọa độ có thể bỏ trống cả hai.</li>
+    </ul>
+            </aside>
+        </div>
+    </div>
+    <div class="form-actions">
+        <button type="button" id="cancel-save" class="nav-button btn btn-light border" data-link="back">Hủy thay đổi</button>
+        <button id="save-record" type="submit" class="btn btn-brand">
+            <span data-icon="check" data-size="18"></span> <span data-text="saveLabel"></span>
+        </button>
+    </div>
+</form>

@@ -1,0 +1,150 @@
+<section class="lookup-hero">
+    <div class="container">
+        <div class="hero-copy">
+            <span class="eyebrow"> <span class="little-line"></span> TRA CỨU THÔNG TIN PHƯƠNG TIỆN </span>
+            <h1>
+                Chủ động tra cứu.
+                <br />
+                <span>An tâm trên mọi hành trình.</span>
+            </h1>
+            <p>
+                Kiểm tra hồ sơ vi phạm giao thông của phương tiện <br class="d-none d-md-block" />
+                nhanh chóng, rõ ràng và thuận tiện.
+            </p>
+        </div>
+        <div class="hero-road" aria-hidden="true">
+
+
+            <div class="road-symbol"><span data-icon="shield" data-size="82"></span></div>
+
+        </div>
+    </div>
+</section>
+<section class="lookup-section container">
+    <div class="lookup-card">
+        <div class="lookup-card-heading">
+            <div class="section-icon"><span data-icon="search" data-size="25"></span></div>
+            <div>
+                <h2>Tra cứu vi phạm giao thông</h2>
+                <p>Nhập thông tin phương tiện để bắt đầu tra cứu</p>
+            </div>
+        </div>
+        <form id="lookupForm" class="lookup-form" action="api/lookup" method="get">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-3">
+                    <label for="vehicle_type" class="form-label">Loại phương tiện</label>
+                    <select id="vehicle_type" name="vehicle_type" class="form-select form-select-lg">
+                        <option value="">Tất cả phương tiện</option>
+                        <option value="car">Ô tô</option>
+                        <option value="motorcycle">Xe máy</option>
+                        <option value="other">Khác</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label for="plateInput" class="form-label"
+                        >Biển số xe <span class="text-danger">*</span>
+                    </label>
+                    <div class="plate-input-wrap">
+                        <span data-icon="car" data-size="22"></span>
+                        <input
+                            type="text"
+                            id="plateInput"
+                            name="q"
+                            class="form-control form-control-lg"
+                            placeholder="Ví dụ: 30A-123.45"
+                            maxlength="20"
+                            required
+                            autocomplete="off"
+                        />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <button id="search-violation" class="btn btn-brand btn-lg w-100" type="submit">
+                        <span data-icon="search" data-size="20"></span> Tra cứu ngay
+                    </button>
+                </div>
+            </div>
+            <div class="lookup-form-bottom">
+                <button
+                    id="toggle-filters"
+                    class="advanced-toggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="advancedFilters"
+                >
+                    <span data-icon="filter" data-size="15"></span> Bộ lọc nâng cao
+                    <span data-icon="down" data-size="14"></span>
+                </button>
+            </div>
+            <div class="collapse" id="advancedFilters">
+                <div class="row g-3 advanced-inner">
+                    <div class="col-md-3">
+                        <label class="form-label" for="lookupFrom">Từ ngày</label>
+                        <input type="date" id="lookupFrom" name="from" class="form-control" />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label" for="lookupTo">Đến ngày</label>
+                        <input type="date" id="lookupTo" name="to" class="form-control" />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label" for="lookupType">Loại vi phạm</label>
+                        <select id="lookupType" name="type_id" class="form-select">
+                            <option value="">Tất cả lỗi vi phạm</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label" for="lookupStatus">Trạng thái</label>
+                        <select id="lookupStatus" name="status" class="form-select">
+                            <option value="">Tất cả trạng thái</option>
+                            <option value="pending">Chưa xử lý</option>
+                            <option value="processed">Đã xử lý</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <input type="hidden" name="sort" value="newest" />
+        </form>
+    </div>
+    <div id="lookupError" class="alert alert-danger mt-3 d-none" role="alert"></div>
+    <section id="lookupResults" class="mt-4" aria-live="polite" aria-label="Kết quả tra cứu"></section>
+</section>
+<section class="container how-section">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">ĐƠN GIẢN TRONG TỪNG BƯỚC</span>
+            <h2>Tra cứu chỉ với 3 bước</h2>
+        </div>
+        <button type="button" id="lookup-guide" data-href="huong-dan" class="nav-button text-link"
+            >Xem hướng dẫn <span data-icon="arrow" data-size="17"></span
+        ></button>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <article class="step-card">
+                <div class="step-top">
+                    <span class="step-number">01</span><span data-icon="car" data-size="28"></span>
+                </div>
+                <h3>Nhập biển số</h3>
+                <p>Chọn loại phương tiện và nhập chính xác biển số xe cần kiểm tra.</p>
+            </article>
+        </div>
+        <div class="col-md-4">
+            <article class="step-card">
+                <div class="step-top">
+                    <span class="step-number">02</span><span data-icon="search" data-size="28"></span>
+                </div>
+                <h3>Tra cứu thông tin</h3>
+                <p>Nhấn Tra cứu và sử dụng bộ lọc để tìm hồ sơ theo nhu cầu.</p>
+            </article>
+        </div>
+        <div class="col-md-4">
+            <article class="step-card">
+                <div class="step-top">
+                    <span class="step-number">03</span><span data-icon="file" data-size="28"></span>
+                </div>
+                <h3>Xem kết quả</h3>
+                <p>Kiểm tra lỗi vi phạm, thời gian, địa điểm và trạng thái xử lý.</p>
+            </article>
+        </div>
+    </div>
+</section>

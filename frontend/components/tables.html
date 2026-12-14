@@ -1,0 +1,116 @@
+<template id="recordsTable">
+    <div class="results-heading">
+        <h3>
+            Kết quả tra cứu <span><span data-text="total"></span> hồ sơ</span>
+        </h3>
+        <span class="text-secondary small">Mới nhất trước</span>
+    </div>
+    <div class="panel">
+        <div class="table-responsive">
+            <table class="table app-table">
+                <thead>
+                    <tr>
+                        <th>Phương tiện</th>
+                        <th>Thông tin vi phạm</th>
+                        <th>Thời gian</th>
+                        <th>Tiền phạt</th>
+                        <th>Trạng thái</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <div data-pagination></div>
+    </div>
+</template>
+
+<template id="recordRow">
+    <tr>
+        <td>
+            <strong class="plate-text" data-text="plate"></strong
+            ><small class="cell-sub" data-text="vehicle"></small>
+        </td>
+        <td>
+            <strong data-text="type_name"></strong
+            ><small class="cell-sub location-cell" data-text="location"></small>
+        </td>
+        <td class="nowrap" data-text="occurred_at"></td>
+        <td class="nowrap fw-semibold" data-text="fine"></td>
+        <td data-status></td>
+        <td>
+            <button type="button" id="record-detail" class="nav-button text-link nowrap" data-link="detail"
+                >Chi tiết <span data-icon="arrow" data-size="15"></span
+            ></button>
+        </td>
+    </tr>
+</template>
+
+<template id="recordsEmpty">
+    <div class="panel empty-state">
+        <div class="empty-icon"><span data-icon="search" data-size="32"></span></div>
+        <h3>Không tìm thấy hồ sơ trong hệ thống</h3>
+        <p>Kiểm tra lại biển số hoặc thử thay đổi điều kiện lọc.</p>
+    </div>
+</template>
+
+<template id="listTable">
+    <div class="panel">
+        <div class="panel-heading">
+            <h3>Danh sách <span data-text="title"></span></h3>
+            <span class="count-badge"><span data-text="total"></span> bản ghi</span>
+        </div>
+        <div data-list-body>
+            <div class="table-responsive">
+                <table class="table app-table">
+                    <thead>
+                        <tr></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <div data-pagination></div>
+        </div>
+    </div>
+</template>
+
+<template id="listEmpty">
+    <div class="empty-state">
+        <div class="empty-icon"><span data-list-icon data-size="32"></span></div>
+        <h3>Chưa có kết quả phù hợp</h3>
+        <p>Thử thay đổi bộ lọc hoặc thêm dữ liệu mới.</p>
+        <button type="button" id="add-first-record" class="nav-button btn btn-light border" data-link="create"
+            ><span data-icon="plus" data-size="16"></span> Thêm dữ liệu</button>
+    </div>
+</template>
+
+<template id="rowActions">
+    <div class="row-actions">
+        <button type="button" id="view-row" class="nav-button icon-btn" data-action-detail title="Xem chi tiết"
+            ><span data-icon="eye" data-size="18"></span
+        ></button>
+        <button type="button" id="edit-row" class="nav-button icon-btn" data-link="edit" title="Chỉnh sửa"
+            ><span data-icon="edit" data-size="18"></span
+        ></button>
+        <form id="rowDeleteForm" method="post" action="api/delete" class="delete-form">
+            <input type="hidden" name="resource" /><input type="hidden" name="id" />
+            <button id="delete-row" class="icon-btn danger" title="Xóa">
+                <span data-icon="trash" data-size="18"></span>
+            </button>
+        </form>
+    </div>
+</template>
+
+<template id="pagination">
+    <div class="pagination-bar">
+        <span
+            >Hiển thị <span data-text="from"></span>–<span data-text="to"></span> /
+            <strong data-text="total"></strong> kết quả</span
+        >
+        <nav aria-label="Phân trang"><ul class="pagination pagination-sm mb-0"></ul></nav>
+    </div>
+</template>
+
+<template id="page-button">
+    <li class="page-item"><button id="page-button" type="button" class="page-link"></button></li>
+</template>

@@ -1,0 +1,114 @@
+<section id="recordDetail">
+    <div class="page-heading">
+        <div>
+            <button type="button" id="back-to-records" class="nav-button back-link" data-link="back"
+                >← <span data-text="backLabel"></span
+            ></button>
+            <span class="eyebrow d-block mt-3">HỒ SƠ #<span data-text="recordNumber"></span></span>
+            <h1>Chi tiết vi phạm</h1>
+            <p>Thông tin ghi nhận và bằng chứng liên quan đến phương tiện.</p>
+        </div>
+        <div class="d-flex gap-2 no-print">
+            <button id="print-record" class="btn btn-light border" type="button" data-print>
+                <span data-icon="print" data-size="18"></span> In hồ sơ
+            </button>
+            <template data-admin-only>
+                <button type="button" id="edit-record" class="nav-button btn btn-brand" data-link="edit"
+                    ><span data-icon="edit" data-size="18"></span> Chỉnh sửa</button>
+            </template>
+        </div>
+    </div>
+    <div class="row g-4">
+        <div class="col-xl-8">
+            <div class="panel p-4">
+                <div class="detail-title">
+                    <div class="vehicle-emblem"><span data-icon="car" data-size="32"></span></div>
+                    <div>
+                        <span class="eyebrow">PHƯƠNG TIỆN VI PHẠM</span>
+                        <h2 class="plate-heading"><span data-text="plate"></span></h2>
+                        <span class="text-secondary" data-text="vehicleDescription"></span>
+                    </div>
+                </div>
+                <div class="detail-grid">
+                    <div>
+                        <label>Loại vi phạm</label>
+                        <strong><span data-text="type_name"></span></strong>
+                    </div>
+                    <div>
+                        <label>Mã loại lỗi</label>
+                        <strong><span data-text="code"></span></strong>
+                    </div>
+                    <div>
+                        <label>Thời gian xảy ra</label>
+                        <strong><span data-text="occurred_at"></span></strong>
+                    </div>
+                    <div>
+                        <label>Địa điểm</label>
+                        <strong><span data-text="location"></span></strong>
+                    </div>
+                    <template data-coordinates>
+                        <div>
+                            <label>Vĩ độ</label>
+                            <strong><span data-text="latitude"></span></strong>
+                        </div>
+                        <div>
+                            <label>Kinh độ</label>
+                            <strong><span data-text="longitude"></span></strong>
+                        </div>
+                    </template>
+
+                    <template data-admin-only>
+                        <div>
+                            <label>Người tạo</label>
+                            <strong><span data-text="creator_name"></span></strong>
+                        </div>
+                        <div>
+                            <label>Thời điểm nhập hồ sơ</label>
+                            <strong><span data-text="created_at"></span></strong>
+                        </div>
+                    </template>
+                </div>
+                <template data-description>
+                    <div class="detail-description">
+                        <label>Mô tả lỗi</label>
+                        <p><span data-text="description"></span></p>
+                    </div>
+                </template>
+            </div>
+            <div class="panel mt-4">
+                <div class="panel-heading">
+                    <h3><span data-icon="image" data-size="19"></span> Ảnh bằng chứng</h3>
+                    <span class="count-badge"><span data-text="imageCount"></span> ảnh</span>
+                    <template data-admin-only>
+                        <button type="button" id="add-evidence" class="nav-button text-link no-print" data-link="addImage"
+                            >+ Thêm ảnh</button>
+                    </template>
+                </div>
+                <div id="evidenceContent"></div>
+            </div>
+        </div>
+        <div class="col-xl-4">
+            <div class="panel p-4">
+                <span class="eyebrow">THÔNG TIN XỬ LÝ</span>
+                <div class="fine-total"><span data-text="fine"></span></div>
+                <p class="text-secondary small">Tiền phạt ghi nhận trong hồ sơ</p>
+                <hr />
+                <label class="small text-secondary mb-2 d-block">Trạng thái hiện tại</label>
+                <div id="statusBadge"><span data-status></span></div>
+                <template data-admin-only>
+                    <form class="mt-4 no-print" id="statusForm">
+                        <input type="hidden" name="id" />
+                        <label class="form-label" for="quickStatus">Cập nhật trạng thái</label>
+                        <select id="quickStatus" name="status" class="form-select mb-3">
+                            <option value="pending">Chưa xử lý</option>
+                            <option value="processed">Đã xử lý</option>
+                        </select>
+                        <button id="save-status" class="btn btn-brand w-100" type="submit">
+                            <span data-icon="check" data-size="18"></span> Lưu trạng thái
+                        </button>
+                    </form>
+                </template>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,40 @@
+<!-- Danh sách tài khoản admin. -->
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">QUẢN LÝ DỮ LIỆU</span>
+        <h1>Tài khoản admin</h1>
+        <p>Quản lý tài khoản truy cập trang quản trị.</p>
+    </div>
+    <button type="button" id="add-user" class="nav-button btn btn-brand" data-link="create">
+        <span data-icon="plus" data-size="18"></span> Thêm tài khoản
+    </button>
+</div>
+<div class="panel filter-panel">
+    <form id="listFilters" action="api/list" method="get">
+        <input type="hidden" name="resource" />
+        <div id="basicFilters">
+            <div class="d-flex gap-2 flex-wrap">
+                <div class="search-field flex-grow-1">
+                    <span data-icon="search" data-size="18"></span>
+                    <input
+                        id="listSearchInput"
+                        name="q"
+                        type="search"
+                        class="form-control"
+                        aria-label="Từ khóa tìm kiếm"
+                    />
+                </div>
+                <select id="listSort" name="sort" class="form-select sort-short" aria-label="Sắp xếp">
+                    <option value="newest">Mới nhất</option>
+                    <option value="oldest">Cũ nhất</option>
+                </select>
+                <button id="search-record" class="btn btn-brand">Tìm kiếm</button>
+                <button id="reset-filters" type="button" class="btn btn-light border reset-filters">
+                    Đặt lại
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+<div id="listError" class="alert alert-danger d-none" role="alert"></div>
+<div id="listResults" aria-live="polite"></div>

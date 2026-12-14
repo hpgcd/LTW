@@ -1,0 +1,125 @@
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">KHÔNG GIAN LÀM VIỆC</span>
+        <h1>Tổng quan hệ thống</h1>
+        <p>Theo dõi tình hình vi phạm và tiến độ xử lý hồ sơ.</p>
+    </div>
+    <button type="button" id="add-violation" class="nav-button btn btn-brand" data-href="admin/violations/create"
+        ><span data-icon="plus" data-size="18"></span> Thêm hồ sơ</button>
+</div>
+<div class="panel dashboard-toolbar">
+    <span><span data-icon="chart" data-size="18"></span> Thống kê theo thời gian xảy ra vi phạm</span>
+    <form id="statsFilters" class="date-filter">
+        <div>
+            <label for="statsFrom" class="form-label">Từ ngày</label>
+            <input id="statsFrom" type="date" name="from" class="form-control" />
+        </div>
+        <div>
+            <label for="statsTo" class="form-label">Đến ngày</label>
+            <input id="statsTo" type="date" name="to" class="form-control" />
+        </div>
+        <button id="apply-stats" class="btn btn-brand" type="submit">Áp dụng</button>
+        <button id="reset-stats" type="button" class="btn btn-light border reset-stats">Tất cả</button>
+    </form>
+</div>
+<div id="statsError" class="alert alert-danger d-none" role="alert"></div>
+<div class="row g-3 metric-row">
+    <div class="col-sm-6 col-xl-3">
+        <article class="metric-card">
+            <div class="metric-top">
+                <span>Tổng hồ sơ</span>
+                <span class="metric-icon navy"><span data-icon="file" data-size="21"></span></span>
+            </div>
+            <strong class="metric-value" data-metric="total">—</strong>
+            <small>Hồ sơ trong khoảng được chọn</small>
+        </article>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <article class="metric-card">
+            <div class="metric-top">
+                <span>Chưa xử lý</span>
+                <span class="metric-icon amber"><span data-icon="clock" data-size="21"></span></span>
+            </div>
+            <strong class="metric-value" data-metric="pending">—</strong>
+            <small>Hồ sơ trong khoảng được chọn</small>
+        </article>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <article class="metric-card">
+            <div class="metric-top">
+                <span>Đã xử lý</span>
+                <span class="metric-icon green"><span data-icon="check" data-size="21"></span></span>
+            </div>
+            <strong class="metric-value" data-metric="processed">—</strong>
+            <small>Hồ sơ trong khoảng được chọn</small>
+        </article>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <article class="metric-card">
+            <div class="metric-top">
+                <span>Tiền phạt ghi nhận</span>
+                <span class="metric-icon red"><span data-icon="chart" data-size="21"></span></span>
+            </div>
+            <strong class="metric-value money-metric" data-metric="fine">—</strong>
+            <small>Tổng số tiền ghi nhận</small>
+        </article>
+    </div>
+</div>
+<div class="row g-4 mt-1">
+    <div class="col-xl-8">
+        <div class="panel chart-panel">
+            <div class="panel-heading">
+                <div>
+                    <h3>Hồ sơ vi phạm theo tháng</h3>
+                    <p>Số hồ sơ được ghi nhận theo thời điểm xảy ra</p>
+                </div>
+            </div>
+            <div class="chart-body">
+                <canvas id="monthlyChart" role="img" aria-label="Biểu đồ số hồ sơ theo tháng"></canvas>
+                <p class="chart-empty d-none" id="monthlyEmpty">
+                    Chưa có dữ liệu trong khoảng thời gian này.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-4">
+        <div class="panel chart-panel">
+            <div class="panel-heading">
+                <div>
+                    <h3>Cơ cấu loại vi phạm</h3>
+                    <p>Các loại lỗi có nhiều hồ sơ nhất</p>
+                </div>
+            </div>
+            <div class="chart-body doughnut-body">
+                <canvas id="typesChart" role="img" aria-label="Biểu đồ cơ cấu loại vi phạm"></canvas>
+                <p class="chart-empty d-none" id="typesEmpty">Chưa có dữ liệu phù hợp.</p>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="panel progress-panel">
+    <div>
+        <span class="eyebrow">TIẾN ĐỘ XỬ LÝ</span>
+        <h3><span id="processedPercent">0</span>% hồ sơ đã xử lý</h3>
+    </div>
+    <div
+        class="progress"
+        role="progressbar"
+        aria-label="Tỷ lệ hồ sơ đã xử lý"
+        aria-valuemin="0"
+        aria-valuemax="100"
+    >
+        <div class="progress-bar" id="processedProgress" style="width: 0%"></div>
+    </div>
+</div>
+<div class="section-heading mt-4">
+    <div>
+        <h2>Hồ sơ cập nhật gần đây</h2>
+        <p>Các hồ sơ có thời điểm vi phạm mới nhất</p>
+    </div>
+</div>
+
+<div id="recentRecords"></div>

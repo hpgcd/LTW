@@ -1,0 +1,78 @@
+<!-- Form thêm/sửa loại vi phạm. Các trường nhập nằm ngay bên dưới. -->
+<div class="page-heading">
+    <div>
+        <button type="button" id="back-to-list" class="nav-button back-link" data-link="back"
+            >← Danh sách <span data-text="listTitle"></span
+        ></button>
+        <h1 data-text="title"></h1>
+        <p>Thông tin có dấu <span class="text-danger">*</span> là bắt buộc.</p>
+    </div>
+    <button type="button" class="nav-button btn btn-light border d-none" id="view-detail" data-link="detail"
+        ><span data-icon="eye" data-size="18"></span> Xem chi tiết</button>
+</div>
+<form method="post" action="api/save" enctype="multipart/form-data" class="resource-form" id="resourceForm">
+    <input type="hidden" name="resource" /><input type="hidden" name="id" />
+    <div class="alert alert-danger d-none" id="formError" role="alert"></div>
+    <div class="row g-4">
+        <div class="col-xl-8">
+            <div class="panel p-4">
+                <div class="form-section-title">
+                    <span data-icon="list" data-size="22"></span>
+                    <h3>Thông tin loại vi phạm</h3>
+                </div>
+                <div class="row g-4" id="resourceFields">
+<div class="col-md-5">
+    <label class="form-label" for="code">Mã loại vi phạm <span class="text-danger">*</span></label>
+    <input
+        id="code"
+        name="code"
+        type="text"
+        class="form-control"
+        required
+        maxlength="20"
+        placeholder="VD: VP001"
+    />
+</div>
+<div class="col-md-7">
+    <label class="form-label" for="reference_fine"
+        >Mức phạt tham khảo (đ) <span class="text-danger">*</span></label
+    >
+    <input
+        id="reference_fine"
+        name="reference_fine"
+        type="number"
+        class="form-control"
+        required
+        min="0"
+        max="999999999999"
+        step="1"
+    />
+</div>
+<div class="col-12">
+    <label class="form-label" for="name">Tên vi phạm <span class="text-danger">*</span></label>
+    <input id="name" name="name" type="text" class="form-control" required maxlength="255" />
+</div>
+<div class="col-12">
+    <label for="description" class="form-label">Mô tả</label>
+    <textarea id="description" name="description" class="form-control" rows="5" maxlength="6000"></textarea>
+</div>
+
+</div>
+            </div>
+        </div>
+        <div class="col-xl-4">
+            <aside class="panel form-aside">
+                <span class="section-icon"><span data-icon="info" data-size="22"></span></span>
+                <h3>Lưu ý khi nhập liệu</h3>
+                <p>Kiểm tra thông tin trước khi lưu. Dữ liệu hợp lệ sẽ được cập nhật ngay vào hệ thống.</p>
+                <p>Thay đổi mức tham khảo sẽ không thay đổi tiền phạt đã ghi nhận trong các hồ sơ cũ.</p>
+            </aside>
+        </div>
+    </div>
+    <div class="form-actions">
+        <button type="button" id="cancel-save" class="nav-button btn btn-light border" data-link="back">Hủy thay đổi</button>
+        <button id="save-record" type="submit" class="btn btn-brand">
+            <span data-icon="check" data-size="18"></span> <span data-text="saveLabel"></span>
+        </button>
+    </div>
+</form>

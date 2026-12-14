@@ -1,0 +1,72 @@
+<!-- Form thêm/sửa ảnh bằng chứng. Các trường nhập nằm ngay bên dưới. -->
+<div class="page-heading">
+    <div>
+        <button type="button" id="back-to-list" class="nav-button back-link" data-link="back"
+            >← Danh sách <span data-text="listTitle"></span
+        ></button>
+        <h1 data-text="title"></h1>
+        <p>Thông tin có dấu <span class="text-danger">*</span> là bắt buộc.</p>
+    </div>
+    <button type="button" class="nav-button btn btn-light border d-none" id="view-detail" data-link="detail"
+        ><span data-icon="eye" data-size="18"></span> Xem chi tiết</button>
+</div>
+<form method="post" action="api/save" enctype="multipart/form-data" class="resource-form" id="resourceForm">
+    <input type="hidden" name="resource" /><input type="hidden" name="id" />
+    <div class="alert alert-danger d-none" id="formError" role="alert"></div>
+    <div class="row g-4">
+        <div class="col-xl-8">
+            <div class="panel p-4">
+                <div class="form-section-title">
+                    <span data-icon="image" data-size="22"></span>
+                    <h3>Thông tin ảnh bằng chứng</h3>
+                </div>
+                <div class="row g-4" id="resourceFields">
+<div class="col-12">
+    <label for="violation_id" class="form-label">Hồ sơ vi phạm <span class="text-danger">*</span> </label>
+    <select class="form-select" id="violation_id" name="violation_id" required>
+        <option value="">Chọn hồ sơ</option>
+    </select>
+</div>
+
+<template id="currentEvidence">
+    <div class="col-12">
+        <label class="form-label">Ảnh hiện tại</label>
+        <button id="current-image" class="evidence-large" type="button" data-current-image>
+            <img alt="Ảnh bằng chứng hiện tại" />
+        </button>
+    </div>
+</template>
+
+<div class="col-12">
+    <label class="form-label" for="images" id="evidenceImageLabel"></label>
+    <input
+        id="images"
+        type="file"
+        name="images"
+        class="form-control"
+        accept="image/jpeg,image/png,image/webp"
+        data-preview="uploadPreview"
+    />
+    <div class="upload-preview" id="uploadPreview"></div>
+    <small class="form-text">JPG, PNG, WebP · tối đa 5 MB. <span id="evidenceImageHint"></span></small>
+</div>
+
+</div>
+            </div>
+        </div>
+        <div class="col-xl-4">
+            <aside class="panel form-aside">
+                <span class="section-icon"><span data-icon="info" data-size="22"></span></span>
+                <h3>Lưu ý khi nhập liệu</h3>
+                <p>Kiểm tra thông tin trước khi lưu. Dữ liệu hợp lệ sẽ được cập nhật ngay vào hệ thống.</p>
+                <p>Bản ghi đang được hồ sơ vi phạm sử dụng sẽ được bảo vệ khỏi thao tác xóa.</p>
+            </aside>
+        </div>
+    </div>
+    <div class="form-actions">
+        <button type="button" id="cancel-save" class="nav-button btn btn-light border" data-link="back">Hủy thay đổi</button>
+        <button id="save-record" type="submit" class="btn btn-brand">
+            <span data-icon="check" data-size="18"></span> <span data-text="saveLabel"></span>
+        </button>
+    </div>
+</form>

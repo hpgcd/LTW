@@ -1,0 +1,7 @@
+backend/storage/*
+!backend/storage/.gitignore
+/.env
+*.log
+*.tmp
+*.bak
+/.recovery/

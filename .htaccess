@@ -1,0 +1,15 @@
+Options -Indexes
+Require local
+DirectoryIndex index.php
+AddType font/ttf .ttf
+RewriteEngine On
+
+# Setup is served directly. Other project files are reachable through public URLs only.
+RewriteRule ^setup\.php$ - [END]
+RewriteRule ^(?:backend|frontend|docs)(?:/|$) - [F,NC]
+RewriteRule (^|/)\. - [F]
+
+RewriteRule ^assets/((?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-][a-zA-Z0-9_.-]*\.(?:css|js|svg|ttf|woff2))$ frontend/assets/$1 [END]
+RewriteRule ^ui/((?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-][a-zA-Z0-9_.-]*\.(?:html|js))$ frontend/$1 [END]
+RewriteRule ^uploads/([a-zA-Z0-9_-]+\.(?:jpg|jpeg|png|webp|svg))$ backend/public/uploads/$1 [END,NC]
+RewriteRule ^ backend/public/index.php [END,QSA]
